@@ -1,5 +1,5 @@
 ---
-- name: 
+- name: Deploy prominence-ii modpack
   hosts:
     - game-k3s-managers
   run_once: true
@@ -54,4 +54,3 @@
         USE_AIKAR_FLAGS: "FALSE"
   roles:
     - deploy
-      
