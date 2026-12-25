@@ -14,13 +14,14 @@ regexes = [
   '''^\s*[0-9a-f]{80}\s*$''',
 ]
 
-# The k8s Secret in this task file is filled from Jinja/vault variables at
-# deploy time ({{ cf_api_key | b64encode }}), not a literal value. Allowed
-# only for this rule, this file and matches that contain a Jinja expression.
+# False positive: in this task file the kubernetes-secret-yaml rule spans
+# from the Jinja-templated Secret ({{ cf_api_key | b64encode }}) to a later
+# task and captures the text "register: envConfigMap" as the "secret".
+# Exempt exactly that captured value, for this rule and file only; any other
+# captured value (e.g. a literal key) is still reported.
 [[allowlists]]
-description = "Jinja-templated Kubernetes Secret data"
+description = "kubernetes-secret-yaml false positive in roles/deploy/tasks/main.yml"
 targetRules = ["kubernetes-secret-yaml"]
 condition = "AND"
-paths = ['''^roles/deploy/tasks/main\.yml$''']
-regexTarget = "match"
-regexes = ['''\{\{[^}]*\}\}''']
+paths = ['''(^|/)roles/deploy/tasks/main\.yml$''']
+regexes = ['''^register: envConfigMap$''']
