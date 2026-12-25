@@ -1,5 +1,5 @@
 ---
-- name: 
+- name: Deploy gtnh modpack
   hosts:
     - game-k3s-managers
   run_once: true
